@@ -1,0 +1,111 @@
+/* iTC Bot moves independently of the fixed chat panel. */
+#guide{position:fixed;right:12px;bottom:24px;z-index:8;pointer-events:none}
+#ask,#chat{pointer-events:auto}
+#ask{position:fixed;top:0;left:0;display:grid;justify-items:center;padding:0;transition:none;will-change:transform}
+#ask svg{display:block;width:clamp(44px,5vw,76px);overflow:visible;filter:drop-shadow(0 6px 6px #53060632)}
+#ask span{font-size:clamp(10px,.95vw,12px);font-weight:650;color:white;background:linear-gradient(#af1717,#760303);padding:4px 7px;border-radius:20px;box-shadow:0 3px 10px #60000029}
+#ask[aria-expanded=true]{visibility:hidden}
+#section-tip{
+  position:fixed;left:0;top:0;width:min(216px,calc(50vw - 54px));
+  border:1px solid #e9caca;border-radius:16px;background:white;
+  padding:8px 12px;color:var(--ink);font-size:13px;line-height:1.3;
+  box-shadow:0 6px 22px #59000017;pointer-events:none
+}
+#section-tip strong{display:block;color:var(--accent);margin-bottom:2px}
+#section-tip:before{
+  content:"";position:absolute;top:calc(50% - 6px);left:-7px;
+  width:12px;height:12px;background:white;transform:rotate(45deg);
+  border-left:1px solid #e9caca;border-bottom:1px solid #e9caca
+}
+#section-tip.left:before{left:auto;right:-7px;transform:rotate(225deg)}
+@media(max-width:560px){
+  #section-tip{width:min(206px,calc(50vw - 48px));padding:5px 7px;font-size:12px;line-height:1.24}
+}
+@media(prefers-reduced-motion:no-preference){
+  #section-tip:not([hidden]){animation:tip-in .12s ease-out}
+  @keyframes tip-in{from{opacity:0}}
+}
+#chat{
+  width:min(375px,calc(100vw - 24px));height:min(540px,calc(100dvh - 106px));
+  border:1px solid #ede0e0;border-radius:24px;background:#fff;overflow:hidden;
+  box-shadow:0 24px 70px #33060630,0 5px 14px #33060612
+}
+#chat:not([hidden]){display:flex;flex-direction:column}
+.chat-title,#question,#suggestions{display:flex;align-items:center;gap:8px;padding:16px;flex-shrink:0}
+.chat-title{justify-content:space-between;background:linear-gradient(130deg,#630505,#a41212);color:white;font-size:12px}
+.chat-title strong{font-size:21px;letter-spacing:-.04em}
+#dismiss,#question button{border-radius:50%;width:38px;height:38px;background:#ffffff24;font:24px/1 Arial;flex:none}
+#messages{overflow-y:auto;overscroll-behavior:contain;flex:1;padding:14px;background:linear-gradient(#fff8f8,#fff)}
+.message{width:fit-content;max-width:94%;padding:11px 14px;margin-bottom:12px;border-radius:16px 16px 16px 4px;white-space:pre-line;overflow-wrap:anywhere;background:#f6efef;color:var(--ink);font-size:14px}
+.message.user{background:var(--accent);color:white;margin-left:auto;border-radius:16px 16px 4px 16px}
+.message a{display:block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.typing + a,.type-tail{visibility:hidden}
+.typing .sr-only{user-select:none}
+.type-tail:before{
+  content:"";position:absolute;visibility:visible;
+  width:2px;height:1em;margin: .14em 0 0 1px;
+  background:var(--accent);animation:caret-pulse .8s steps(2) infinite
+}
+@keyframes caret-pulse{50%{opacity:.25}}
+#suggestions{padding:8px 14px;flex-wrap:wrap}
+#suggestions button{font-size:13px;border:1px solid #e8cccc;color:var(--accent);border-radius:18px;padding:6px 11px}
+#suggestions button:hover{background:#fff2f2}
+#question{border-top:1px solid var(--line);padding:12px}
+#query{margin:0;min-width:0}
+#question button{color:white;background:var(--accent)}
+@media(max-width:1000px){
+  #guide{bottom:max(12px,env(safe-area-inset-bottom));right:6px}
+  #ask svg{width:43px}
+  #ask span{padding:3px 6px;font-size:11px}
+  footer .container{padding-right:50px}
+  body:has(nav.open) #guide{visibility:hidden}
+}
+@media(max-width:900px){
+  #ask svg{width:38px}
+  #ask span{padding:3px 4px;font-size:10px}
+  main section>.container{width:calc(100% - 68px);margin-left:52px;margin-right:16px}
+  @media(prefers-reduced-motion:no-preference){
+    main section:nth-of-type(even)>.container{margin-left:16px;margin-right:52px}
+  }
+  footer .container{width:calc(100% - 108px);padding:0;gap:16px}
+}
+@media(max-width:480px){
+  .intro h1{font-size:12.4vw}
+  .contact-info,.contact-form-section,.course-card{padding:18px}
+  .course-card .course-photo{margin:-18px -18px 4px}
+  .course-actions,.course-details{flex-wrap:wrap;gap:8px}
+}
+@media(max-height:490px){
+  #chat{height:calc(100dvh - 26px)}
+  #suggestions{display:none}
+  .chat-title,#question{padding:6px 12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pilot{animation:hover-flight 3.6s ease-in-out infinite}
+  .pilot-head{transform-origin:50px 58px;animation:scan 8s ease-in-out infinite}
+  .blink{transform-origin:50px 40px;animation:blink 5.2s infinite}
+  .gaze{transition:transform .28s ease-out}
+  .wave{transform-origin:21px 71px;animation:greet 10s ease-in-out infinite}
+  #ask:hover .wave,#ask:focus-visible .wave{animation:greet 2s ease-in-out infinite}
+  #chat:not([hidden]),.message{animation:arrive .34s cubic-bezier(.2,.7,.22,1) backwards}
+  .word{display:inline-block}
+  .lit .word{animation:resolve-word .72s cubic-bezier(.2,.82,.2,1) backwards;animation-delay:var(--lag)}
+  .intro em:after{
+    transform-origin:left;animation:trace .52s .52s cubic-bezier(.2,.75,.25,1) backwards;
+    border:0;height:5%;bottom:-5%;background:linear-gradient(100deg,#730707,#e53c3c 75%,#900000);
+    clip-path:polygon(0 72%,22% 19%,49% 0,75% 12%,100% 70%,73% 56%,45% 60%,14% 100%);
+  }
+  .primary span,.secondary span{transition:transform .3s}
+  .primary:hover span{transform:translateX(3px)}
+  .secondary:hover span{transform:translateY(3px)}
+  .course-card h3,.feature-card h3,.achievement-content h3,summary{transition:color .35s,text-shadow .4s}
+  .surface:hover h3,summary:hover{color:var(--accent);text-shadow:0 4px 16px #8000001c}
+}
+@keyframes hover-flight{50%{transform:translateY(-6px)}}
+@keyframes scan{0%,45%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.05)}}
+@keyframes greet{0%,26%,100%{transform:rotate(16deg)}8%,19%{transform:rotate(131deg)}13%{transform:rotate(96deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes resolve-word{from{opacity:0;filter:blur(5px);transform:perspective(480px) translateY(.34em) rotateX(-28deg)}}
+@keyframes trace{from{scale:0 1}}
+

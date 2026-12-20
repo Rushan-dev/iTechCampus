@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="iTech Campus - Leading vocational training institute in Batticaloa offering ICT, CCTV, Beautician & Mobile Repairing courses.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTech Campus</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="guide.css">
+    <script src="guide.js" defer></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.76/build/spline-viewer.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="red-finish" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".16 .41 .56 .69 .83 .93 .97 1 1"/>
+        <feFuncG type="table" tableValues=".01 .02 .04 .12 .72 .91 .97 1 1"/>
+        <feFuncB type="table" tableValues=".01 .03 .04 .12 .74 .92 .98 1 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+<header><div class="container">
+<a class="brand" href="#home"><svg width="42" height="42" viewBox="0 0 44 44" fill="#8b0808" aria-hidden="true"><path d="M1 14 22 3l21 11-21 11zM8 21l12 6v13L8 33zm16 6 12-6v12l-12 7zM40 18h3v12h-3z"/></svg>iTech<span>Campus</span></a>
+<nav id="navigation" aria-label="Main navigation">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#statistics" class="nav-link">Statistics</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+<a class="primary" href="#contact">Apply Now <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">☰</button>
+</div></header>
+<main>
+<section id="home">
+<img class="campus-banner" src="images/campus-banner.jpg" width="2170" height="725"
+     alt="Illustration of three students walking together on a palm-lined campus" fetchpriority="high">
+<div class="container hero">
+<div class="intro">
+<div class="eyebrow"><i></i>Vocational training in Batticaloa</div>
+<h1><span>Real skills.</span><br><em>Real futures.</em></h1>
+<p>Get hands-on training in technology, business and creative skills with certificate and diploma courses at iTech Campus.</p>
+<div class="actions"><a class="primary" href="#courses">Explore Courses <span>→</span></a><a class="secondary" href="#about">About Campus <span>↓</span></a></div>
+</div>
+<div class="art"><img src="images/guide.svg" alt="A floating robot reading a red book" fetchpriority="high">
+  <div class="orbit" aria-hidden="true"><b></b><b></b><b></b></div>
+  <spline-viewer events-target="global" background="transparent" loading="eager"
+    aria-label="Interactive 3D robot" url="https://prod.spline.design/QHR1nncZ9shNEgaj/scene.splinecode"></spline-viewer>
+</div>
+</div>
+<div class="container"><div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" >2,000+</div>
+                    <div class="stat-label">Students enrolled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >50+</div>
+                    <div class="stat-label">Classes completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >100%</div>
+                    <div class="stat-label">Satisfaction rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >354+</div>
+                    <div class="stat-label">Top earners</div>
+                </div>
+            </div>
+            </div></section>
+<section id="courses" class="courses-section">
+        <div class="container">
+            <div class="courses-hero">
+                <div class="tag-box">
+                    <div class="tag">Our Courses</div>
+                </div>
+                <h1>Find your course</h1>
+                <p class="description">
+                    We offer a variety of career-focused programs designed to prepare students for success in today's competitive job market.
+                </p>
+            </div>
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="ict">ICT Courses</button>
+                <button class="filter-btn" data-filter="technical">Technical</button>
+                <button class="filter-btn" data-filter="creative">Creative</button>
+                <button class="filter-btn" data-filter="academic">Academic</button>
+            </div>
+            <div class="courses-grid">
+                <!-- ICT Courses -->
+                <div class="course-card" data-category="ict">
+                    <div class="course-photo"><img src="images/courses/ict.jpg" width="553" height="270" alt="Student working with a spreadsheet in a computer lab" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="ict">
+                        <h3>Diploma in ICT</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Comprehensive ICT program covering programming, networking, and system administration.</p>
+                        <div class="course-details">
+                            <span class="duration">6 Months</span>
+                            <span class="level">Diploma</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="ict">
+                    <div class="course-photo"><img src="images/courses/network.jpg" width="553" height="270" alt="Ethernet cables connected to a network switch" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="ict">
+                        <h3>Network Technician</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>NVQ Level 4 certification in network setup, maintenance, and troubleshooting.</p>
+                        <div class="course-details">
+                            <span class="duration">4 Months</span>
+                            <span class="level">NVQ 4</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="ict">
+                    <div class="course-photo"><img src="images/courses/vbnet.jpg" width="553" height="270" alt="Source code on a laptop" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="ict">
+                        <h3>VB.NET Development</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Software development using VB.NET with real-world project experience.</p>
+                        <div class="course-details">
+                            <span class="duration">3 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="ict">
+                    <div class="course-photo"><img src="images/courses/graphic.jpg" width="553" height="270" alt="Designer using a pen tablet and colour swatches" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="ict">
+                        <h3>Graphic Designing</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Professional graphic design with Adobe Creative Suite and modern tools.</p>
+                        <div class="course-details">
+                            <span class="duration">3 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="ict">
+                    <div class="course-photo"><img src="images/courses/arduino.jpg" width="553" height="270" alt="Arduino board wired to a breadboard" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="ict">
+                        <h3>Arduino Programming</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Hands-on Arduino programming for IoT and embedded systems.</p>
+                        <div class="course-details">
+                            <span class="duration">2 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Technical Courses -->
+                <div class="course-card" data-category="technical">
+                    <div class="course-photo"><img src="images/courses/cctv.jpg" width="553" height="270" alt="Outdoor security camera" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="technical">
+                        <h3>CCTV Technician</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Professional CCTV installation, maintenance, and surveillance systems.</p>
+                        <div class="course-details">
+                            <span class="duration">2 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="technical">
+                    <div class="course-photo"><img src="images/courses/mobile.jpg" width="553" height="270" alt="Technician working on an open smartphone" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="technical">
+                        <h3>Mobile Phone Repairing</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Comprehensive mobile phone repair training for all major brands.</p>
+                        <div class="course-details">
+                            <span class="duration">3 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Creative Courses -->
+                <div class="course-card" data-category="creative">
+                    <div class="course-photo"><img src="images/courses/beauty.jpg" width="553" height="270" alt="Makeup artist applying blush" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="creative">
+                        <h3>Diploma in Beauty Culture</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Professional beauty culture including makeup, hairstyling, and skincare.</p>
+                        <div class="course-details">
+                            <span class="duration">6 Months</span>
+                            <span class="level">Diploma</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card" data-category="creative">
+                    <div class="course-photo"><img src="images/courses/cake.jpg" width="553" height="270" alt="Pastry chef piping decorative roses onto a cake" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="creative">
+                        <h3>Cake Icing & Decoration</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Professional cake decorating and icing techniques for bakery business.</p>
+                        <div class="course-details">
+                            <span class="duration">2 Months</span>
+                            <span class="level">Certificate</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Academic Courses -->
+                <div class="course-card" data-category="academic">
+                    <div class="course-photo"><img src="images/courses/aat.jpg" width="553" height="270" alt="Calculator and financial reports" loading="lazy" decoding="async"></div>
+                    <div class="course-header" data-label="academic">
+                        <h3>AAT Levels 1-3</h3>
+                    </div>
+                    <div class="course-content">
+                        <p>Association of Accounting Technicians qualification for accounting careers.</p>
+                        <div class="course-details">
+                            <span class="duration">12 Months</span>
+                            <span class="level">Professional</span>
+                        </div>
+                        <div class="course-actions">
+                            <a href="#contact" class="btn-details">More Details</a>
+                            <a href="#contact" class="btn-apply">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="tag-box">
+                    <div class="tag">Who We Are</div>
+                </div>
+                <h1>iTech Campus, Batticaloa</h1>
+                <p class="description">
+                    iTech Campus is a leading vocational training institute in Batticaloa, Sri Lanka, dedicated to empowering individuals with practical skills and career-focused education. We specialize in delivering a wide range of hands-on certificate and diploma programs designed to prepare students for immediate employment and entrepreneurial success.
+                </p>
+                <div class="buttons">
+                    <a href="#courses" class="btn-get-started">View courses →</a>
+                    <a href="#contact" class="btn-signing-main">Get in touch</a>
+                </div>
+            </div>
+            <div class="features-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Experienced trainers</h3>
+                        <p>Professional educators with industry expertise and years of teaching experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Interactive Online & Physical Classes</h3>
+                        <p>Flexible learning options with both online and in-person classroom sessions</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Comprehensive Study Materials</h3>
+                        <p>Complete learning resources including past papers and practical assignments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-section">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>To provide quality education and practical skills that empower students to succeed in their chosen careers and contribute to society.</p>
+                </div>
+                <div class="vision-content">
+                    <h2>Our Vision</h2>
+                    <p>To be the leading vocational training institute in Sri Lanka, recognized for excellence in education and student success.</p>
+                </div>
+            </div>
+        </div>
+    </section><section id="statistics" class="statistics-section">
+        <div class="container">
+            <div class="statistics-hero">
+                <div class="tag-box">
+                    <div class="tag">Our Achievements</div>
+                </div>
+                <h1>Student outcomes</h1>
+                <p class="description">
+                    Our commitment to quality education and student success is reflected in our impressive statistics and achievements.
+                </p>
+            </div>
+            <div class="achievements-section">
+                <h2>Key Achievements</h2>
+                <div class="achievements-grid">
+                    <div class="achievement-item">
+                        <div class="achievement-content">
+                            <h3>Industry Recognition</h3>
+                            <p>Recognized as the leading vocational training institute in Batticaloa</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-content">
+                            <h3>Industry Partnerships</h3>
+                            <p>Strong connections with local businesses for job placements</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-content">
+                            <h3>High Employment Rate</h3>
+                            <p>85% of graduates secure employment within 6 months</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-content">
+                            <h3>Student Success Stories</h3>
+                            <p>Countless success stories from our alumni network</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="container"><div class="testimonials-section">
+                <h2>Student Success Stories</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"iTech Campus transformed my career. The practical skills I gained helped me secure a great job in the IT industry."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Ram Kumar</h4>
+                                <span>ICT Graduate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The beauty culture course was comprehensive and helped me start my own successful salon business."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Fathima</h4>
+                                <span>Beauty Culture Graduate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Excellent training environment and experienced instructors. I highly recommend iTech Campus to anyone seeking quality education."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Suresh</h4>
+                                <span>Mobile Repair Graduate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section><section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="gallery-hero">
+                <div class="tag-box">
+                    <div class="tag">Our Gallery</div>
+                </div>
+                <h1>Campus life</h1>
+                <p class="description">
+                    Explore classes, events and graduation through AI-generated images of campus life.
+                </p>
+            </div>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All images</button>
+                <button class="filter-btn" data-filter="campus">Campus Life</button>
+                <button class="filter-btn" data-filter="classes">Classes</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="graduations">Graduations</button>
+            </div>
+            <div class="gallery-grid">
+                <button type="button" class="gallery-item" data-category="campus" aria-haspopup="dialog">
+                    <img src="images/gallery/building.jpg" loading="lazy" width="476" height="265" alt="A sunlit college building framed by palms">
+                    <span class="caption">Campus building</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="campus" aria-haspopup="dialog">
+                    <img src="images/gallery/lab.jpg" loading="lazy" width="476" height="265" alt="Rows of computers in a bright teaching lab">
+                    <span class="caption">Computer lab</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="campus" aria-haspopup="dialog">
+                    <img src="images/gallery/library.jpg" loading="lazy" width="476" height="265" alt="Two students reading between bookshelves">
+                    <span class="caption">Library</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="classes" aria-haspopup="dialog">
+                    <img src="images/gallery/ict.jpg" loading="lazy" width="476" height="265" alt="An instructor guiding a student at a computer">
+                    <span class="caption">ICT class</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="classes" aria-haspopup="dialog">
+                    <img src="images/gallery/beauty.jpg" loading="lazy" width="476" height="265" alt="Two students practising makeup techniques">
+                    <span class="caption">Beauty culture</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="classes" aria-haspopup="dialog">
+                    <img src="images/gallery/repair.jpg" loading="lazy" width="476" height="265" alt="A student working on a phone with a precision tool">
+                    <span class="caption">Mobile repair</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="events" aria-haspopup="dialog">
+                    <img src="images/gallery/workshop.jpg" loading="lazy" width="476" height="265" alt="Students building a small robot together">
+                    <span class="caption">Technical workshop</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="events" aria-haspopup="dialog">
+                    <img src="images/gallery/competition.jpg" loading="lazy" width="476" height="265" alt="A student presenting a robot to judges">
+                    <span class="caption">Skills competition</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="graduations" aria-haspopup="dialog">
+                    <img src="images/gallery/ceremony.jpg" loading="lazy" width="476" height="265" alt="Graduates facing the stage in an auditorium">
+                    <span class="caption">Graduation ceremony</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="graduations" aria-haspopup="dialog">
+                    <img src="images/gallery/award.jpg" loading="lazy" width="476" height="265" alt="A graduate receiving a trophy">
+                    <span class="caption">Awards presentation</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="graduations" aria-haspopup="dialog">
+                    <img src="images/gallery/graduates.jpg" loading="lazy" width="476" height="265" alt="Graduates in red and black posing outdoors">
+                    <span class="caption">Graduates together</span>
+                </button>
+                <button type="button" class="gallery-item" data-category="campus" aria-haspopup="dialog">
+                    <img src="images/gallery/friends.jpg" loading="lazy" width="476" height="265" alt="Friends talking outdoors under the trees">
+                    <span class="caption">Between classes</span>
+                </button>
+            </div>
+        </div>
+    </section><section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-hero">
+                <div class="tag-box">
+                    <div class="tag">Get In Touch</div>
+                </div>
+                <h1>Contact iTech Campus</h1>
+                <p class="description">
+                    Ready to start your journey with us? Get in touch for course inquiries, admissions, or any questions you may have.
+                </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Our Information</h2>
+                        <div class="info-item">
+                            <div class="info-content">
+                                <h3>Location</h3>
+                                <p>iTech Campus Batticaloa<br>Sri Lanka</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-content">
+                                <h3>Phone</h3>
+                                <p><a href="tel:+94764999020">+94 76 499 9020</a></p>
+                                <p><a href="tel:+94774943243">+94 77 494 3243</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-content">
+                                <h3>Email</h3>
+                                <p><a href="mailto:itechcampus31@gmail.com">itechcampus31@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-content">
+                                <h3>Office Hours</h3>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                <p>Saturday: 8:00 AM - 2:00 PM</p>
+                                <p>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-section">
+                        <h2>Send Us a Message</h2>
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Interested Course</label>
+                                <select id="course" name="course">
+                                    <option value="">Select a course</option>
+                                    <option value="ict">Diploma in ICT</option>
+                                    <option value="network">Network Technician</option>
+                                    <option value="vbnet">VB.NET Development</option>
+                                    <option value="graphic">Graphic Designing</option>
+                                    <option value="arduino">Arduino Programming</option>
+                                    <option value="cctv">CCTV Technician</option>
+                                    <option value="mobile">Mobile Phone Repairing</option>
+                                    <option value="beauty">Diploma in Beauty Culture</option>
+                                    <option value="cake">Cake Icing & Decoration</option>
+                                    <option value="aat">AAT Levels 1-3</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-submit">Open email draft ↗</button>
+                                <button type="reset" class="btn-reset">Clear Form</button>
+                            </div>
+                        <small>Review and send your message in your email app.</small></form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="container faq"><h2>Frequently asked questions</h2><details><summary>What courses do you offer?</summary><p>We offer ICT courses, technical training, creative courses, and academic programs including Diploma in ICT, Network Technician, VB.NET Development, Graphic Designing, Arduino Programming, CCTV Technician, Mobile Phone Repairing, Beauty Culture, Cake Icing & Decoration, and AAT Levels 1-3.</p></details>
+<details><summary>How do I apply for a course?</summary><p>You can apply by filling out the contact form on this page, calling us directly, or visiting our campus. Our staff will guide you through the application process.</p></details>
+<details><summary>What are the class timings?</summary><p>We offer both morning and evening classes to accommodate working students. Specific timings vary by course, so please contact us for detailed schedules.</p></details>
+<details><summary>Do you provide job placement assistance?</summary><p>Yes, we have strong industry connections and provide job placement assistance to our graduates. Many of our students secure employment within 6 months of completion.</p></details></div></section>
+</main>
+<footer><div class="container">iTech Campus · Batticaloa, Sri Lanka <a href="#home">Back to top ↑</a></div></footer>
+<dialog><button aria-label="Close">×</button><article></article></dialog>
+<dialog id="viewer" aria-label="Campus life gallery">
+    <button class="close" aria-label="Close gallery">×</button>
+    <div class="stage"></div>
+    <div class="controls">
+        <button class="previous" aria-label="Previous image">←</button>
+        <div aria-live="polite"><strong></strong><small></small></div>
+        <button class="next" aria-label="Next image">→</button>
+    </div>
+</dialog>
+<a id="to-top" href="#home" aria-label="Scroll to top" title="Scroll to top">
+  <svg viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="26" cy="26" r="23" opacity=".18"/>
+    <circle class="meter" cx="26" cy="26" r="23" pathLength="1" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+    <path class="up" d="M18 25 26 17 34 25M26 18V36M20 13H32" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+<aside id="guide" aria-label="Campus assistant">
+  <button id="ask" aria-label="Ask iTC Bot, the campus guide" aria-controls="chat" aria-expanded="false">
+    <svg viewBox="0 0 100 110" aria-hidden="true">
+      <defs>
+        <radialGradient id="ivory" cx=".4" cy=".2" r=".85">
+          <stop stop-color="white"/><stop offset=".55" stop-color="#fffafa"/>
+          <stop offset=".9" stop-color="#bbb8be"/><stop offset="1" stop-color="white"/>
+        </radialGradient>
+        <radialGradient id="ruby" cx=".34" cy=".2" r=".85">
+          <stop stop-color="#ff8787"/><stop offset=".4" stop-color="#b40b12"/>
+          <stop offset=".85" stop-color="#5d0000"/><stop offset="1" stop-color="#ce2828"/>
+        </radialGradient>
+      </defs>
+      <g class="pilot">
+        <path fill="url(#ruby)" d="M28 67Q50 56 72 67Q72 99 50 100Q28 99 28 67"/>
+        <circle cx="50" cy="82" r="6" fill="none" stroke="white" stroke-width="3"/>
+        <g class="wave"><rect x="14" y="67" width="14" height="27" rx="7" fill="url(#ivory)"/></g>
+        <rect x="72" y="67" width="14" height="27" rx="7" fill="url(#ivory)" transform="rotate(-17 78 70)"/>
+        <g class="pilot-head">
+          <path d="M50 19V9" stroke="#650505" stroke-width="4"/>
+          <circle cx="50" cy="8" r="5" fill="url(#ruby)"/>
+          <rect x="6" y="31" width="88" height="25" rx="11" fill="url(#ruby)"/>
+          <rect x="12" y="14" width="76" height="56" rx="27" fill="url(#ivory)" stroke="#710000" stroke-width="1.5"/>
+          <rect x="19" y="22" width="62" height="40" rx="19" fill="#2a0a10"/>
+          <g class="gaze" fill="white">
+            <g class="blink"><rect x="32" y="33" width="7" height="13" rx="3.5"/><rect x="61" y="33" width="7" height="13" rx="3.5"/></g>
+            <path d="M44 49q6 7 12 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <span>iTC Bot</span>
+  </button>
+  <div id="section-tip" hidden><strong></strong><div></div></div>
+  <div id="chat" role="dialog" aria-label="Ask iTC Bot" hidden>
+    <div class="chat-title"><div><strong>iTC Bot</strong><div>Campus guide · Answers from this site</div></div>
+      <button id="dismiss" aria-label="Close chat">×</button>
+    </div>
+    <div id="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+    <div id="suggestions" aria-label="Suggested questions"></div>
+    <form id="question">
+      <input id="query" aria-label="Your question" placeholder="Ask about a course…" maxlength="360" autocomplete="off" required>
+      <button aria-label="Send question">↑</button>
+    </form>
+  </div>
+</aside>
+</body></html>
+

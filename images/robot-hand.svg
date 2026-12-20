@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+  <defs>
+    <linearGradient id="shell" x2=".9" y2=".5">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#fcfcff"/><stop offset="1" stop-color="#bfc4cc"/>
+    </linearGradient>
+    <linearGradient id="cuff" x2="0" y2="1">
+      <stop stop-color="#d33838"/><stop offset=".55" stop-color="#970808"/><stop offset="1" stop-color="#510202"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-32 6 5)" stroke-linejoin="round" stroke-width="1.4">
+    <path d="M3 24V5a3.5 3.5 0 0 1 7 0v13q3-4 6 0 4-2 6 2 6-1 6 5v7l-4 10H7L-2 29Q-5 22 3 24Z" fill="#fff" stroke="#fff" stroke-width="3.6"/>
+    <g stroke="#371b20">
+      <path d="M3 24V5a3.5 3.5 0 0 1 7 0v13q3-4 6 0 4-2 6 2 6-1 6 5v7l-4 10H7L-2 29Q-5 22 3 24Z" fill="url(#shell)"/>
+      <path d="M3 10h7v2H3zM3 17h7v2H3z" fill="#950a0a"/>
+      <path d="M3 24l3 4m10-10v6m6-4v6m-12-8v5" fill="none" stroke-linecap="round"/>
+      <rect x="6" y="37" width="19" height="6" rx="2" fill="url(#cuff)"/>
+    </g>
+    <path d="M4 6V5a2.5 2.5 0 0 1 5 0v1" fill="#a90000"/>
+    <circle cx="15" cy="30" r="5" fill="url(#cuff)"/>
+    <circle cx="15" cy="30" r="2.6" fill="none" stroke="#fff"/>
+  </g>
+</svg>
+

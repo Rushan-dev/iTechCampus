@@ -4,7 +4,19 @@
 #ask{position:fixed;top:0;left:0;display:grid;justify-items:center;padding:0;transition:none;will-change:transform}
 #ask svg{display:block;width:clamp(44px,5vw,76px);overflow:visible;filter:drop-shadow(0 6px 6px #53060632)}
 #ask span{font-size:clamp(10px,.95vw,12px);font-weight:650;color:white;background:linear-gradient(#af1717,#760303);padding:4px 7px;border-radius:20px;box-shadow:0 3px 10px #60000029}
-#ask[aria-expanded=true]{visibility:hidden}
+#ask[aria-expanded=true],#ask.before-about{visibility:hidden}
+#ask span{display:grid;overflow:hidden;perspective:70px}
+#ask b{grid-area:1/1;font-weight:inherit;text-align:center}
+#ask b:last-child{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  #ask:not(.before-about)[aria-expanded=false] b{animation:bot-label 5s ease-in-out infinite}
+  #ask:not(.before-about)[aria-expanded=false] b:last-child{animation-delay:-2.5s}
+  @keyframes bot-label{
+    0%,42%,100%{opacity:1;transform:none}
+    50%,88%{opacity:0;transform:translateY(-95%) rotateX(75deg)}
+    92%{opacity:0;transform:translateY(95%) rotateX(-75deg)}
+  }
+}
 #section-tip{
   position:fixed;left:0;top:0;width:min(216px,calc(50vw - 54px));
   border:1px solid #e9caca;border-radius:16px;background:white;
@@ -70,7 +82,7 @@
   footer .container{width:calc(100% - 108px);padding:0;gap:16px}
 }
 @media(max-width:480px){
-  .intro h1{font-size:12.4vw}
+  .intro h1{font-size:11.6vw}
   .contact-info,.contact-form-section,.course-card{padding:18px}
   .course-card .course-photo{margin:-18px -18px 4px}
   .course-actions,.course-details{flex-wrap:wrap;gap:8px}

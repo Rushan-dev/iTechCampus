@@ -1,0 +1,151 @@
+/* Keep the moving light on the perimeter, above the photo and clear of the controls. */
+@property --rim-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.glow-rim{position:relative;--rim-delay:0s}
+#courses{
+  background:
+    radial-gradient(ellipse 55% 34% at 0% 37%,#d49ba8,transparent),
+    radial-gradient(ellipse 52% 30% at 98% 61%,#ce929f,transparent),
+    radial-gradient(ellipse 38% 25% at 48% 85%,#efd0c6,transparent),
+    linear-gradient(150deg,#fff 6%,#f4dfe5 54%,#fff 96%)
+}
+.course-card.surface{
+  --card-pad:clamp(20px,1.75vw,28px);
+  position:relative;border:1px solid #fff;border-radius:24px;
+  padding:var(--card-pad);
+  background:
+    radial-gradient(ellipse 75% 58% at var(--mx,15%) var(--my,44%),#ffffffde,transparent),
+    linear-gradient(145deg,#fffffff2,#ffffff91 66%,#fff9efbf);
+  backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 0 0 1px #5e122010,inset 0 -5px 14px #ffffff80,
+    0 3px 6px #5205180a,0 15px 30px -18px #49081650
+}
+.course-card.surface:is(:hover,:focus-within){
+  border-color:white;
+  box-shadow:0 0 0 1px #5e12201a,inset 0 0 22px #ffffffbf,
+    0 5px 12px #5205180d,0 28px 46px -20px #4c12235e
+}
+.course-card.surface .course-photo{
+  margin:calc(7px - var(--card-pad)) calc(7px - var(--card-pad)) -6px;
+  aspect-ratio:16/9;
+  border-radius:17px 17px 0 0;
+  mask-image:linear-gradient(to bottom,#000 60%,#000e 71%,#0007 85%,transparent 100%)
+}
+.course-card .course-header h3{font-size:clamp(23px,1.7vw,28px);margin-bottom:12px}
+.course-card .course-content p{font-size:clamp(16px,1.15vw,18px);line-height:1.6}
+.course-card .course-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 1px 2px #ffffffaf;
+  background:linear-gradient(115deg,transparent 36%,#ffffff12 43%,#fff5 48%,#ffffff16 52%,transparent 64%);
+  background-size:300% 100%;background-position:100% 50%
+}
+.course-card .btn-details::after{
+  content:"→";display:inline-block;margin-left:.45em;font-size:1.15em
+}
+@media(prefers-reduced-motion:no-preference){
+  .course-card.surface .course-photo{
+    transition:transform .5s cubic-bezier(.2,.75,.25,1)
+  }
+  .course-card.surface:is(:hover,:focus-within) .course-photo{
+    transform:translateY(-3px) translateZ(12px)
+  }
+  .course-card:is(:hover,:focus-within) .course-photo::after{
+    animation:glass-sweep 1.15s cubic-bezier(.25,.6,.35,1) forwards
+  }
+  @keyframes glass-sweep{to{background-position:0% 50%}}
+  .course-card .btn-details::after{transition:transform .35s}
+  .course-card:is(:hover,:focus-within) .btn-details::after{transform:translateX(4px)}
+}
+.course-card .course-details span{
+  background:linear-gradient(155deg,#fffc,#fff6);border:1px solid #ffffffeb;
+  box-shadow:0 2px 6px #620b1d14,inset 0 -1px 2px #7a0c2510;
+  color:#581827;font-weight:600;border-radius:30px
+}
+.course-card .course-content p{color:#49333a}
+.course-card .course-actions{
+  margin:0 calc(10px - var(--card-pad)) calc(10px - var(--card-pad));
+  padding:9px 10px 9px 15px;border-radius:14px;border:1px solid #ffffffdf;
+  background:linear-gradient(125deg,#ffffffbd,#ffffff5c);
+  box-shadow:0 2px 7px #4908160a,inset 0 1px 1px white
+}
+@media(max-width:380px){
+  .course-card .course-actions{padding:7px 6px 7px 10px;font-size:13px}
+  .course-card .btn-details::after{display:none}
+  .course-card .btn-apply{padding-inline:10px;font-size:13px}
+}
+.glow-rim::before,.glow-rim::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;
+  pointer-events:none;z-index:2;
+}
+.glow-rim::after{
+  padding:2px;
+  background:linear-gradient(145deg,#771428,#440515);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude
+}
+@media(prefers-reduced-motion:no-preference){
+  .glow-rim:nth-child(3n+2){--rim-delay:-2.55s}
+  .glow-rim:nth-child(3n){--rim-delay:-5.1s}
+  .glow-rim::before{
+    border:2px solid #a81832;opacity:.6;
+    box-shadow:0 0 5px #ae1835aa,0 0 13px #84102a66,inset 0 0 6px #d538453d;
+    mask:conic-gradient(from var(--rim-angle),transparent 70%,#000 91%,transparent 99%);
+    mask-clip:no-clip;transition:opacity .35s
+  }
+  .glow-rim:is(:hover,:focus-within)::before{opacity:1}
+  .glow-rim::after{
+    background:conic-gradient(from var(--rim-angle),
+      #540919,#721529 40%,#540919 65%,#86182e 78%,#be3444 86%,
+      #ec8c7b 90%,#fff4db 91.5%,#ef9d87 93%,#a22137 96%,#540919)
+  }
+  .glow-rim::before,.glow-rim::after{
+    animation:rim-turn 24s linear var(--rim-delay) infinite paused
+  }
+  .glow-rim.in-view::before,.glow-rim.in-view::after{
+    animation-play-state:running
+  }
+  @keyframes rim-turn{to{--rim-angle:360deg}}
+}
+.course-loop{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .course-loop{
+    display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+  }
+  .course-photo :is(img,.course-loop){
+    transition:transform .65s cubic-bezier(.2,.7,.2,1)
+  }
+  .course-card:is(:hover,:focus-within) .course-photo :is(img,.course-loop){transform:scale(1.045)}
+  .course-loop :is(.bar,.selection,.light,.trace,.node,.glint,.code,.digits,.dust,.diagnostic,.scan-fan){
+    animation:var(--effect) var(--duration,4s) var(--ease,ease-in-out) var(--delay,0s) infinite both;
+    animation-play-state:paused
+  }
+  .in-view .course-loop *,dialog[open] .course-loop *{animation-play-state:running}
+  .course-loop .bar{--effect:chart-rise;transform-box:fill-box;transform-origin:bottom}
+  .course-loop .selection{--effect:select-row;--ease:steps(6)}
+  .course-loop .light{--effect:signal;--duration:2.4s}
+  .course-loop .trace{--effect:draw-line;stroke-dasharray:1}
+  .course-loop .node{--effect:node-in}
+  .course-loop .code{
+    font:600 8px Consolas,monospace;--effect:program;--duration:5.6s;--ease:steps(20);transform-box:fill-box
+  }
+  .course-loop .glint{--effect:shine;filter:drop-shadow(0 0 4px #ffd7a1)}
+  .course-loop .scan-fan{--effect:scan-room;transform-origin:267px 120px}
+  .course-loop .diagnostic{--effect:check-cell;filter:drop-shadow(0 0 5px cyan)}
+  .course-loop .dust{--effect:brush;--duration:2.9s}
+  .course-loop text.digits{opacity:0;animation-fill-mode:none;--effect:total;--ease:linear;font:700 19px Consolas,monospace;fill:#30372d}
+}
+@keyframes chart-rise{0%,100%{transform:scaleY(.04)}42%,80%{transform:scaleY(1)}}
+@keyframes select-row{0%,100%{transform:translateY(0)}50%{transform:translateY(48px)}}
+@keyframes signal{0%,34%,60%,100%{opacity:.08}10%,48%{opacity:1}23%{opacity:.74}}
+@keyframes draw-line{0%{stroke-dashoffset:1}46%,67%{stroke-dashoffset:0}94%,100%{stroke-dashoffset:-1}}
+@keyframes node-in{0%,88%,100%{opacity:0}18%,60%{opacity:1}}
+@keyframes program{0%{clip-path:inset(0 100% 0 0)}9%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes shine{0%,50%,100%{transform:scale(0) rotate(0deg)}24%{transform:scale(1) rotate(58deg)}}
+@keyframes scan-room{0%,100%{transform:rotate(-12deg);opacity:.1}25%,75%{opacity:.9}50%{transform:rotate(28deg);opacity:.38}}
+@keyframes check-cell{0%,100%{transform:translateY(0);opacity:0}15%,68%{opacity:.95}80%{transform:translateY(114px);opacity:0}}
+@keyframes brush{0%,100%{opacity:0}24%{opacity:.92}85%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes total{0%,24.9%{opacity:1}25%,100%{opacity:0}}
+

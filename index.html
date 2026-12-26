@@ -7,6 +7,8 @@
     <title>iTech Campus</title>
     <link rel="stylesheet" href="style.css">
     <script src="site.js" defer></script>
+    <script src="course-motion.js" defer></script>
+    <link rel="stylesheet" href="course-motion.css">
     <link rel="stylesheet" href="guide.css">
     <script src="guide.js" defer></script>
     <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.76/build/spline-viewer.js"></script>
@@ -27,8 +29,8 @@
 <a class="brand" href="#home"><svg width="42" height="42" viewBox="0 0 44 44" fill="#8b0808" aria-hidden="true"><path d="M1 14 22 3l21 11-21 11zM8 21l12 6v13L8 33zm16 6 12-6v12l-12 7zM40 18h3v12h-3z"/></svg>iTech<span>Campus</span></a>
 <nav id="navigation" aria-label="Main navigation">
                 <a href="#home" class="nav-link active">Home</a>
-                <a href="#courses" class="nav-link">Courses</a>
                 <a href="#about" class="nav-link">About</a>
+                <a href="#courses" class="nav-link">Courses</a>
                 <a href="#statistics" class="nav-link">Statistics</a>
                 <a href="#gallery" class="nav-link">Gallery</a>
                 <a href="#contact" class="nav-link">Contact</a>
@@ -38,13 +40,17 @@
 </div></header>
 <main>
 <section id="home">
-<img class="campus-banner" src="images/campus-banner.jpg" width="2170" height="725"
-     alt="Illustration of three students walking together on a palm-lined campus" fetchpriority="high">
+<div class="campus-banner">
+  <img class="campus-seal" src="images/itech-logo.png" alt="iTech Campus">
+  <img class="campus-group" src="images/campus-group.png" fetchpriority="high"
+       alt="AI-generated group portrait representing three students, a teacher and the campus owner">
+</div>
 <div class="container hero">
 <div class="intro">
-<div class="eyebrow"><i></i>Vocational training in Batticaloa</div>
-<h1><span>Real skills.</span><br><em>Real futures.</em></h1>
-<p>Get hands-on training in technology, business and creative skills with certificate and diploma courses at iTech Campus.</p>
+<div class="eyebrow"><i></i>Who we are</div>
+<h1><span>iTech Campus,</span><br><em>Batticaloa</em></h1>
+<p>At iTech Campus in eastern Sri Lanka, students learn by doing. In a typical practical session, you might build a circuit, troubleshoot a network or decorate a cake.</p>
+<p>Our certificate and diploma courses help you prepare for your first job or start a business of your own.</p>
 <div class="actions"><a class="primary" href="#courses">Explore Courses <span>→</span></a><a class="secondary" href="#about">About Campus <span>↓</span></a></div>
 </div>
 <div class="art"><img src="images/guide.svg" alt="A floating robot reading a red book" fetchpriority="high">
@@ -53,25 +59,92 @@
     aria-label="Interactive 3D robot" url="https://prod.spline.design/QHR1nncZ9shNEgaj/scene.splinecode"></spline-viewer>
 </div>
 </div>
-<div class="container"><div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number" >2,000+</div>
-                    <div class="stat-label">Students enrolled</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" >50+</div>
-                    <div class="stat-label">Classes completed</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" >100%</div>
-                    <div class="stat-label">Satisfaction rate</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" >354+</div>
-                    <div class="stat-label">Top earners</div>
+</section>
+<section id="about" class="about-section">
+        <div class="container">
+            <div class="campus-profile">
+                <figure class="workshop">
+                    <img src="images/campus-workshop.jpg" width="1448" height="1086" loading="lazy"
+                         alt="Two students connecting an Arduino board to a circuit in an electronics workshop">
+                    <figcaption>AI-generated illustration</figcaption>
+                </figure>
+                <div class="about-content">
+                    <div class="tag">About campus</div>
+                    <h2 id="campus-name">Inside the<br><span>workshop</span></h2>
+                    <p>What makes a light blink? In an Arduino class, you can wire an LED, write a few lines of code and watch the timing change as you adjust your program.</p>
+                    <dl class="campus-facts">
+                        <div><dt>Courses</dt><dd id="course-count">10</dd></div>
+                        <div><dt>Months</dt><dd id="course-range">2–12</dd></div>
+                        <div><dt>Study formats</dt><dd>Online &amp; on campus</dd></div>
+                    </dl>
+                    <div class="buttons">
+                        <a href="#courses" class="btn-get-started">View courses <span aria-hidden="true">→</span></a>
+                        <a href="#contact" class="btn-signing-main">Get in touch <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
-            </div></section>
+<div id="highlights" role="region" aria-roledescription="carousel" aria-label="Campus news">
+  <div class="stories">
+    <article class="story current">
+      <img src="images/campus-banner.jpg" alt="" loading="lazy">
+      <div>
+        <h2>Morning and evening classes</h2>
+        <p>Class times vary by course. Ask admissions which sessions fit your schedule.</p>
+        <a href="#contact">Check class times <span>→</span></a>
+      </div>
+    </article>
+    <article class="story" inert>
+      <img src="images/courses/arduino.jpg" alt="" loading="lazy">
+      <div>
+        <h2>Learn Arduino in two months</h2>
+        <p>Build hands-on programming skills for connected devices and embedded systems.</p>
+        <a href="#courses">Explore certificate courses <span>→</span></a>
+      </div>
+    </article>
+    <article class="story" inert>
+      <img src="images/gallery/graduates.jpg" alt="" loading="lazy">
+      <div>
+        <h2>Where graduates go next</h2>
+        <p>Hear from former students about finding work and starting businesses after training.</p>
+        <a href="#statistics">Read graduate stories <span>→</span></a>
+      </div>
+    </article>
+  </div>
+  <div class="bulletin-controls">
+    <button class="playback" aria-label="Pause highlights">Ⅱ</button>
+    <button class="prev-story" aria-label="Previous highlight">←</button>
+    <div class="story-links"></div>
+    <button class="next-story" aria-label="Next highlight">→</button>
+  </div>
+</div>
+            <div class="features-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Experienced trainers</h3>
+                        <p>Professional educators with industry expertise and years of teaching experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Flexible classes</h3>
+                        <p>Choose a morning or evening session that fits your schedule, depending on the course.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Study materials</h3>
+                        <p>Practise with past papers and apply what you learn in practical assignments.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-section">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>To provide quality education and practical skills that empower students to succeed in their chosen careers and contribute to society.</p>
+                </div>
+                <div class="vision-content">
+                    <h2>Our Vision</h2>
+                    <p>To be the leading vocational training institute in Sri Lanka, recognized for excellence in education and student success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 <section id="courses" class="courses-section">
         <div class="container">
             <div class="courses-hero">
@@ -267,49 +340,8 @@
                 </div>
             </div>
         </div>
-    </section><section id="about" class="about-section">
-        <div class="container">
-            <div class="about-content">
-                <div class="tag-box">
-                    <div class="tag">Who We Are</div>
-                </div>
-                <h1>iTech Campus, Batticaloa</h1>
-                <p class="description">
-                    iTech Campus is a leading vocational training institute in Batticaloa, Sri Lanka, dedicated to empowering individuals with practical skills and career-focused education. We specialize in delivering a wide range of hands-on certificate and diploma programs designed to prepare students for immediate employment and entrepreneurial success.
-                </p>
-                <div class="buttons">
-                    <a href="#courses" class="btn-get-started">View courses →</a>
-                    <a href="#contact" class="btn-signing-main">Get in touch</a>
-                </div>
-            </div>
-            <div class="features-section">
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>Experienced trainers</h3>
-                        <p>Professional educators with industry expertise and years of teaching experience</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Interactive Online & Physical Classes</h3>
-                        <p>Flexible learning options with both online and in-person classroom sessions</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Comprehensive Study Materials</h3>
-                        <p>Complete learning resources including past papers and practical assignments</p>
-                    </div>
-                </div>
-            </div>
-            <div class="mission-section">
-                <div class="mission-content">
-                    <h2>Our Mission</h2>
-                    <p>To provide quality education and practical skills that empower students to succeed in their chosen careers and contribute to society.</p>
-                </div>
-                <div class="vision-content">
-                    <h2>Our Vision</h2>
-                    <p>To be the leading vocational training institute in Sri Lanka, recognized for excellence in education and student success.</p>
-                </div>
-            </div>
-        </div>
-    </section><section id="statistics" class="statistics-section">
+    </section>
+<section id="statistics" class="statistics-section">
         <div class="container">
             <div class="statistics-hero">
                 <div class="tag-box">
@@ -319,6 +351,24 @@
                 <p class="description">
                     Our commitment to quality education and student success is reflected in our impressive statistics and achievements.
                 </p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" >2,000+</div>
+                    <div class="stat-label">Students enrolled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >50+</div>
+                    <div class="stat-label">Classes completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >100%</div>
+                    <div class="stat-label">Satisfaction rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" >354+</div>
+                    <div class="stat-label">Top earners</div>
+                </div>
             </div>
             <div class="achievements-section">
                 <h2>Key Achievements</h2>
@@ -582,7 +632,8 @@
       </defs>
       <g class="pilot">
         <path fill="url(#ruby)" d="M28 67Q50 56 72 67Q72 99 50 100Q28 99 28 67"/>
-        <circle cx="50" cy="82" r="6" fill="none" stroke="white" stroke-width="3"/>
+        <circle cx="50" cy="83" r="12" fill="white" stroke="#ffaaaa"/>
+        <image href="images/itech-logo.png" x="38" y="71" width="24" height="24"/>
         <g class="wave"><rect x="14" y="67" width="14" height="27" rx="7" fill="url(#ivory)"/></g>
         <rect x="72" y="67" width="14" height="27" rx="7" fill="url(#ivory)" transform="rotate(-17 78 70)"/>
         <g class="pilot-head">
@@ -598,7 +649,7 @@
         </g>
       </g>
     </svg>
-    <span>iTC Bot</span>
+    <span aria-hidden="true"><b>iTC Bot</b><b>Ask</b></span>
   </button>
   <div id="section-tip" hidden><strong></strong><div></div></div>
   <div id="chat" role="dialog" aria-label="Ask iTC Bot" hidden>

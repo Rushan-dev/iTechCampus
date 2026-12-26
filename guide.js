@@ -8,10 +8,12 @@
   const query = find('#query')
   const suggestions = find('#suggestions')
   const sections = all('main section')
+  const desktopLayout = matchMedia('(min-width:1001px)')
   const header = find('header')
   const tip = find('#section-tip')
+  const about = find('#about')
   const previews = {
-    home: ['Home', 'See campus highlights and student numbers.'],
+    home: ['Home', 'Get the latest campus news.'],
     courses: ['Courses', 'Compare course lengths and qualifications.'],
     about: ['About', 'Learn about our mission and how we teach.'],
     statistics: ['Statistics', 'Explore results and graduate stories.'],
@@ -113,13 +115,17 @@
     let pastMiddle = false
     const width = document.documentElement.clientWidth
     const height = innerHeight
+    const showGuide = about.getBoundingClientRect().top < height - 24
+    ask.classList.toggle('before-about', !showGuide)
     active = sections.filter(s => s.getBoundingClientRect().top <= height*.4).pop()?.id || 'home'
     const half = ask.offsetHeight / 2
     const top = header.offsetHeight + half + 18
     // Keep a separate bottom lane for the scroll-to-top ring.
     const bottom = Math.max(top, height - half - 88)
-    const inset = Math.max(ask.offsetWidth / 2 + 2, Math.min(52,width*.03))
-    const side = n => n % 2 ? width - inset : inset
+    const desktop = desktopLayout.matches
+    const margin = (desktop ? sections[1].firstElementChild : sections[0].lastElementChild).getBoundingClientRect().left
+    const inset = Math.max(ask.offsetWidth / 2 + 2, margin / 2)
+    const side = n => (n % 2 === 0) === desktop ? width - inset : inset
     let x = side(0)
     let y = bottom
     if (motion.matches && bottom > top) {
@@ -157,7 +163,7 @@
       }
     }
     ask.style.transform = 'translate3d(' + (x-ask.offsetWidth/2) + 'px,' + (y-half) + 'px,0)'
-    if (crossing && chat.hidden) {
+    if (showGuide && crossing && chat.hidden) {
       if (tip.hidden || destination !== crossing) {
         const [name, description] = previews[crossing]
         tip.querySelector('strong').textContent = name
@@ -277,7 +283,7 @@
     if (/contact|call|email|phone number|whatsapp|telephone/.test(q)) return contact(phone+'\n'+email)
     if (/gallery|pictures|photos|images/.test(q)) return say('The gallery uses AI-generated scenes to illustrate campus activities.',false,'#gallery','Browse gallery →')
     if (/statistic|students enrolled|student numbers|how many students|satisfaction/.test(q))
-      return say(all('.stat-card').map(c=>(c.querySelector('.sr-only') || c.querySelector('.stat-number')).textContent+' '+c.querySelector('.stat-label').textContent).join('\n'),false,'#home','View statistics →')
+      return say(all('.stat-card').map(c=>(c.querySelector('.sr-only') || c.querySelector('.stat-number')).textContent+' '+c.querySelector('.stat-label').textContent).join('\n'),false,'#statistics','View statistics →')
     if (matches.length > 1) return list(matches)
     if (!matches.length) {
       const months = q.match(/\b(\d+)\s*months?/)

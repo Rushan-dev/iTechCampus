@@ -67,7 +67,71 @@ function highlightSection(){
   topLink.classList.toggle('left-side',bottomSection%2 === 0 || !motion.matches)
 }
 const motion = matchMedia('(prefers-reduced-motion:no-preference)')
-window.addEventListener('scroll',highlightSection,{passive:true})
+// Highlight ranges leave the original text, line wrapping and accessible reading order intact.
+function typeIntroduction() {
+  if (!motion.matches || !CSS.highlights || !window.IntersectionObserver) return
+  const intro = $('.intro')
+  const paragraphs = [...intro.querySelectorAll('p')]
+  const pending = new Range()
+  pending.setStart(paragraphs[0].firstChild,0)
+  pending.setEndAfter(paragraphs.at(-1))
+  const glow = new Range()
+  CSS.highlights.set('intro-pending',new Highlight(pending))
+  CSS.highlights.set('intro-glow',new Highlight(glow))
+  const caret = document.createElement('span')
+  caret.className = 'intro-caret'
+  caret.setAttribute('aria-hidden','true')
+  intro.append(caret)
+
+  function finish() {
+    CSS.highlights.delete('intro-pending')
+    CSS.highlights.delete('intro-glow')
+    caret.remove()
+    observer.disconnect()
+    motion.removeEventListener('change',finish)
+  }
+  function typeLine(index,start) {
+    const text = paragraphs[index].firstChild
+    let previous = 0
+    function tick(now) {
+      if (!caret.isConnected) return
+      const count = Math.min(text.length,Math.floor((now-start)/23))
+      if (count > previous) {
+        previous = count
+        pending.setStart(text,count)
+        glow.setStart(text,Math.max(0,count-6))
+        glow.setEnd(text,count)
+        const tip = glow.cloneRange()
+        tip.collapse(false)
+        const rect = tip.getBoundingClientRect()
+        const parent = intro.getBoundingClientRect()
+        caret.style.cssText = `left:${rect.left-parent.left}px;top:${rect.top-parent.top}px;height:${rect.height}px`
+      }
+      if (count < text.length) requestAnimationFrame(tick)
+      else if (index+1 < paragraphs.length) typeLine(index+1,now+230)
+      else setTimeout(finish,200)
+    }
+    requestAnimationFrame(tick)
+  }
+  const observer = new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) return
+    observer.disconnect()
+    typeLine(0,performance.now()+180)
+  })
+  observer.observe(paragraphs[0])
+  motion.addEventListener('change',finish)
+}
+typeIntroduction()
+let scrollAnchor = scrollY
+window.addEventListener('scroll',()=>{
+  const y = Math.max(0, Math.min(scrollY,document.documentElement.scrollHeight-innerHeight))
+  const delta = y - scrollAnchor
+  if (y <= bar.offsetHeight || nav.classList.contains('open') || Math.abs(delta) >= 8) {
+    bar.classList.toggle('retracted', y > bar.offsetHeight && delta > 0 && !nav.classList.contains('open'))
+    scrollAnchor = y
+  }
+  highlightSection()
+},{passive:true})
 mobileNav.addEventListener('change',()=>toggleMenu(false))
 window.addEventListener('resize',()=>{ selectedLink = null; highlightSection() })
 highlightSection()
@@ -90,8 +154,51 @@ function finishShell() {
   }`)
   shell.needsUpdate = true
 }
+// Project the dark inner disk into the viewer so the emblem follows the chest tilt and bob.
+function mountChestLogo() {
+  const app = robot._spline
+  const disk = app?._scene?.getObjectByName?.('Body Circle_2')
+  const bounds = disk?.geometry?.boundingSphere
+  const art = robot.parentElement
+  if (!bounds || !app._camera || art.querySelector('.chest-logo')) return
+  const logo = document.createElement('div')
+  logo.className = 'chest-logo'
+  logo.setAttribute('aria-hidden','true')
+  logo.hidden = true
+  art.append(logo)
+  const center = bounds.center.clone(), right = center.clone(), down = center.clone()
+  const radius = bounds.radius * .88
+  function project(point, y, z) {
+    point.copy(bounds.center)
+    point.y += y
+    point.z += z
+    point.applyMatrix4(disk.matrixWorld).project(app._camera)
+  }
+  let frame
+  function placeLogo() {
+    project(center,0,0)
+    project(right,0,-radius)
+    project(down,-radius,0)
+    const w = robot.clientWidth/2, h = robot.clientHeight/2
+    const x = robot.offsetLeft + (1+center.x)*w
+    const y = robot.offsetTop + (1-center.y)*h
+    const r = logo.offsetWidth/2 || 32
+    const a = (right.x-center.x)*w/r, b = (center.y-right.y)*h/r
+    const c = (down.x-center.x)*w/r, d = (center.y-down.y)*h/r
+    logo.style.transform = `translate(${x}px,${y}px) matrix(${a},${b},${c},${d},0,0) translate(-50%,-50%)`
+    logo.hidden = false
+    frame = requestAnimationFrame(placeLogo)
+  }
+  new IntersectionObserver(([entry])=>{
+    cancelAnimationFrame(frame)
+    if (entry.isIntersecting) placeLogo()
+  }).observe(art)
+}
 robot.addEventListener('load-complete', () => {
-  requestAnimationFrame(() => requestAnimationFrame(finishShell))
+  requestAnimationFrame(() => requestAnimationFrame(()=>{
+    finishShell()
+    mountChestLogo()
+  }))
   // The pinned viewer renders its badge inside the component.
   robot.shadowRoot?.querySelector('#logo')?.style.setProperty('display','none','important')
   robot.parentElement.classList.add('ready')
@@ -114,7 +221,7 @@ document.querySelectorAll('.filter-btn').forEach(button=>{
 const modal = $('dialog')
 modal.querySelector('button').onclick = () => modal.close()
 function preview(content){
-  $('article').innerHTML = content
+  $('dialog article').innerHTML = content
   modal.querySelectorAll('.awaiting-entry').forEach(item=>item.classList.remove('awaiting-entry'))
   modal.showModal()
 }
@@ -129,9 +236,9 @@ document.querySelectorAll('.course-card').forEach(card=>{
   card.querySelector('.btn-details').onclick = e=>{
     e.preventDefault()
     preview(card.innerHTML)
-    $('article .btn-details').remove()
-    $('article .btn-apply').onclick = selectCourse
-    $('article p').insertAdjacentHTML('beforeend',' Contact admissions for the next start date, fees and entry requirements.')
+    $('dialog article .btn-details').remove()
+    $('dialog article .btn-apply').onclick = selectCourse
+    $('dialog article p').insertAdjacentHTML('beforeend',' Contact admissions for the next start date, fees and entry requirements.')
   }
 })
 
@@ -186,6 +293,11 @@ document.querySelectorAll('.course-card,.feature-card,.achievement-item,.testimo
   })
 })
 
+const durations = [...document.querySelectorAll('.course-card .duration')]
+  .map(el => parseInt(el.textContent, 10)).filter(Number.isFinite)
+$('#course-count').textContent = document.querySelectorAll('.course-card').length
+if (durations.length) $('#course-range').textContent = Math.min(...durations)+'–'+Math.max(...durations)
+
 // Reveal each item once. Keep the hero visible immediately and stagger
 // siblings that cross the viewport together, including newly filtered cards.
 function setupReveals() {
@@ -193,7 +305,7 @@ function setupReveals() {
   if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return
 
   const items = document.querySelectorAll(`
-    .stat-card, [class$="-hero"] > *, .about-content > *,
+    .stat-card, [class$="-hero"] > *, .workshop, .about-content > *,
     .filter-btn, .surface, .course-header h3, .course-content > p,
     .feature-card p, .achievement-content p, .testimonial-content,
     .info-item, .form-group, .form-actions, footer .container,
@@ -417,3 +529,84 @@ viewer.onclick = event => {
   if (event.target === viewer && !viewer.matches(':hover')) viewer.close()
 }
 
+
+
+// Slides come from the news articles in index.html.
+const highlights = $('#highlights')
+const stories = [...highlights.querySelectorAll('.story')]
+const playback = $('.playback')
+let storyIndex = 0
+let playing = motion.matches
+let onScreen = false
+let newsTimer
+function scheduleStory() {
+  clearTimeout(newsTimer)
+  if (playing && onScreen && !document.hidden && !highlights.querySelector('a:focus')) {
+    newsTimer = setTimeout(()=>showStory(storyIndex+1),7000)
+  }
+}
+function setPlayback(enabled) {
+  playing = enabled
+  playback.textContent = playing ? 'Ⅱ' : '▶'
+  playback.setAttribute('aria-label',playing ? 'Pause highlights' : 'Play highlights')
+  highlights.classList.toggle('paused',!playing)
+  $('.stories').setAttribute('aria-live',playing ? 'off' : 'polite')
+  scheduleStory()
+}
+function showStory(index) {
+  storyIndex = (index+stories.length)%stories.length
+  stories.forEach((item,i)=>{
+    const current = i === storyIndex
+    item.inert = !current
+    item.classList.toggle('current',current)
+    dots[i].setAttribute('aria-current',String(current))
+  })
+  scheduleStory()
+}
+const dots = stories.map((item,index)=>{
+  const button = document.createElement('button')
+  button.setAttribute('aria-label','Show '+item.querySelector('h2').textContent.trim())
+  button.append(document.createElement('span'))
+  button.onclick = () => showStory(index)
+  $('.story-links').append(button)
+  return button
+})
+playback.onclick = () => setPlayback(!playing)
+$('.prev-story').onclick = () => showStory(storyIndex-1)
+$('.next-story').onclick = () => showStory(storyIndex+1)
+highlights.addEventListener('keydown',event=>{
+  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+  event.preventDefault()
+  showStory(storyIndex+(event.key === 'ArrowRight' ? 1 : -1))
+  dots[storyIndex].focus({preventScroll:true})
+})
+let swipeOrigin
+highlights.addEventListener('pointerdown',event=>{
+  swipeOrigin = event.pointerType === 'touch' && !event.target.closest('button,a') ? event : null
+})
+highlights.addEventListener('pointerup',event=>{
+  if (!swipeOrigin) return
+  const dx = event.clientX - swipeOrigin.clientX
+  if (Math.abs(dx)>44 && Math.abs(dx)>Math.abs(event.clientY-swipeOrigin.clientY)) showStory(storyIndex+(dx<0?1:-1))
+  swipeOrigin = null
+})
+highlights.addEventListener('pointercancel',()=>{swipeOrigin=null})
+highlights.addEventListener('focusin',scheduleStory)
+highlights.addEventListener('focusout',()=>requestAnimationFrame(scheduleStory))
+document.addEventListener('visibilitychange',scheduleStory)
+motion.addEventListener('change',()=>setPlayback(motion.matches))
+showStory(0)
+setPlayback(playing)
+const mediaVisibility = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if (entry.target === highlights) {
+      onScreen = entry.isIntersecting
+      scheduleStory()
+    } else entry.target.classList.toggle('in-view',entry.isIntersecting)
+  })
+})
+mediaVisibility.observe(highlights)
+document.querySelectorAll('.course-card,.testimonial-card,.feature-card,.mission-section>div').forEach(card=>{
+  if (!card.matches('.course-card')) card.classList.add('glow-rim')
+  mediaVisibility.observe(card)
+})
